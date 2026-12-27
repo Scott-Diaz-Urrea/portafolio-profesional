@@ -14,7 +14,19 @@ Este código corre en tu cuenta de Google. No usa servidores ni claves dentro de
 6. Implementar > Nueva implementación > Aplicación web. Ejecutar como: tú. Acceso: cualquier persona. Google pedirá permiso para tu calendario, planillas y correo, con un aviso de app no verificada, porque la app es tuya.
 7. Copia la dirección que termina en `/exec` y ponla en `AGENDA`, dentro de `agenda.js`.
 
-Si cambias el código, crea una versión nueva en Implementar > Administrar implementaciones; la dirección se mantiene.
+Si cambias el código: pégalo, guarda y usa Implementar > Administrar implementaciones > lápiz > Nueva versión. La dirección se mantiene.
+
+## Enviar una propuesta
+
+1. En la pestaña «Clientes», cambia el Estado de la persona a «Preparar propuesta». Aparece un borrador en la pestaña «Propuestas».
+2. Completa la fila. En «Incluye» y «No incluye» va una idea por línea (`Alt+Enter`). «Valor total» es el valor final, con impuestos.
+3. Elige «Ver antes» en Estado: en la columna Enlace queda una vista previa solo para ti.
+4. Elige «Enviar». Le llega el correo a tu cliente, que puede aceptar o preguntar.
+
+- La columna Aviso te dice si falta algo.
+- El cliente ve una copia fija de lo enviado. Si cambias la fila, vuelve a elegir «Enviar» para mandar la versión nueva.
+- «Anulada» desactiva el enlace. Una propuesta aceptada ya no cambia.
+- No cambies el nombre ni el orden de las columnas, ni el nombre de las pestañas.
 
 ## Cuida estos puntos
 

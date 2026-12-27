@@ -1,9 +1,9 @@
 // Dirección /exec de tu Apps Script (ver servidor/README.md). Vacía: la página usa solo WhatsApp.
 const AGENDA='https://script.google.com/macros/s/AKfycbw7UMgBhiTR3HF6h4gzdz0s4WG_kRVeTcSM7jhpZU-KszaDNh-LwjQRrNjbdOhz4U7V/exec';
 {
-// Al abrir el archivo desde tu computador se activa una prueba que no envía nada.
-const prueba=!AGENDA&&location.protocol==='file:',$=i=>document.getElementById(i);
-if(AGENDA||prueba){
+// Al abrir el archivo desde tu computador siempre es una prueba que no envía nada.
+const prueba=location.protocol==='file:',$=i=>document.getElementById(i);
+if((AGENDA||prueba)&&$('cotizador')){
 const el=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a){const v=a[k];if(v===false||v==null)continue;if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v)}e.append(...c.flat().filter(x=>x!=null&&x!==false));return e};
 const DS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],ME=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const partes=h=>{const [y,m,d]=h.slice(0,10).split('-').map(Number),x=new Date(Date.UTC(y,m-1,d));return{s:DS[x.getUTCDay()],d,m:ME[m-1]}},largo=h=>{const p=partes(h);return `${p.s} ${p.d} de ${p.m} a las ${h.slice(11)}`};
