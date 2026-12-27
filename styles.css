@@ -46,3 +46,5 @@ footer{color:var(--soft);font-size:14px;padding-top:24px;padding-bottom:40px;bor
 .stack-title{margin-top:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 8px}
 .chips li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;margin-bottom:18px}
+@media (min-width:800px){.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:26px;grid-template-rows:repeat(6,auto) 1fr}.project>*{grid-column:2}.project>.shot{grid-column:1;grid-row:1/span 7;align-self:start;margin:0}.project>.tag,.project>.cta{justify-self:start}}

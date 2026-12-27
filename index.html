@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brian Scott Diaz Urrea · Software a medida</title>
 <meta name="description" content="Desarrollo de software a medida para pymes y clínicas en Chile: sistemas de gestión, agendas con WhatsApp y plataformas web.">
+<meta property="og:title" content="Brian Scott Diaz Urrea · Software a medida">
+<meta property="og:description" content="Sistemas de gestión, automatización y plataformas web para pymes y clínicas en Chile.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://scott-diaz-urrea.github.io/portafolio-profesional/">
+<meta property="og:image" content="https://scott-diaz-urrea.github.io/portafolio-profesional/img/agendadental.webp">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -92,30 +97,87 @@
 
   <section id="proyectos">
     <h2>Proyectos propios</h2>
+    <p class="lead small">Las capturas usan datos ficticios. El código de AgendaDental, ERP Modular y Migrador Universal es privado; puedo mostrarlos funcionando en una reunión.</p>
 
     <article class="project">
+      <img class="shot" src="img/agendadental.webp" width="1000" height="625" alt="Agenda del día de AgendaDental con citas, ocupación y cobros, con datos ficticios" loading="lazy">
       <div class="tag">Salud · Gestión</div>
       <h3>AgendaDental</h3>
-      <p>Software de gestión para clínicas dentales y estéticas. Una agenda con varios profesionales y servicios por cita, ficha clínica con odontograma, reserva en línea para pacientes, presupuestos con pagos parciales e informes.</p>
+      <p>Software de gestión para clínicas dentales y estéticas: agenda con varios profesionales, ficha clínica con odontograma, reserva en línea, presupuestos con pagos parciales e informes.</p>
       <ul class="facts">
-        <li><strong>Agenda inteligente:</strong> horarios por profesional, vacaciones, lista de espera y series de citas.</li>
-        <li><strong>WhatsApp:</strong> el paciente confirma, cancela o reagenda por chat.</li>
+        <li><strong>Menos llamadas:</strong> el paciente confirma, cancela o reagenda por chat.</li>
+        <li><strong>Menos cupos perdidos:</strong> lista de espera, recordatorios y series de citas.</li>
         <li><strong>Ficha clínica protegida:</strong> el historial no se puede modificar ni borrar, con registro de accesos.</li>
         <li><strong>Datos separados por clínica</strong>, verificación en dos pasos y copias de seguridad diarias.</li>
-        <li><strong>Calidad:</strong> más de 130 pruebas automáticas de la API.</li>
+        <li><strong>Calidad:</strong> más de 160 pruebas automáticas del servidor.</li>
       </ul>
-      <p class="note">Estado: versión de demostración completa. La conexión real a WhatsApp (Meta) y a la boleta electrónica se activa al contratar el proveedor de cada clínica.</p>
+      <p class="note">Estado: versión de demostración completa. WhatsApp y la boleta electrónica funcionan en modo simulado; falta conectarlos y probarlos con proveedores reales.</p>
     </article>
+    <article class="project">
+      <img class="shot" src="img/erp.webp" width="1000" height="625" alt="Inicio del ERP Modular con ventas, cobros y productos con stock bajo, con datos ficticios" loading="lazy">
+      <div class="tag">Pymes · Administración</div>
+      <h3>ERP Modular</h3>
+      <p>Sistema para pymes chilenas que reúne clientes, oportunidades, cotizaciones, boletas, facturas, inventario y compras.</p>
+      <ul class="facts">
+        <li><strong>Pensado para Chile:</strong> validación de RUT, IVA 19% y documentos con correlativo.</li>
+        <li><strong>Inventario conectado:</strong> recibir una compra sube el stock y actualiza el costo.</li>
+        <li><strong>Roles y auditoría:</strong> cada persona ve lo suyo y queda registro de quién cambió qué.</li>
+        <li><strong>Tecnología:</strong> Next.js, React y PostgreSQL, con pruebas automáticas en cada cambio.</li>
+      </ul>
+      <p class="note">Estado: funciona como demostración. La emisión ante el SII está simulada; falta certificarla con un proveedor autorizado.</p>
+    </article>
+    <article class="project">
+      <img class="shot" src="img/migrador.webp" width="1000" height="625" alt="Primer paso del asistente web del Migrador: subir un respaldo de SQL Server" loading="lazy">
+      <div class="tag">Datos · Modernización</div>
+      <h3>Migrador Universal</h3>
+      <p>Lleva un respaldo de SQL Server a otros motores y formatos, como PostgreSQL, MySQL, SQLite, Excel, JSON o CSV, con un asistente web paso a paso.</p>
+      <ul class="facts">
+        <li><strong>Comprobación valor por valor:</strong> al terminar compara lo copiado con el original.</li>
+        <li><strong>Sin cambios silenciosos:</strong> lo que no se puede convertir queda anotado en un informe.</li>
+        <li><strong>Privado:</strong> todo ocurre en el equipo donde se ejecuta.</li>
+      </ul>
+      <p class="note">Estado: funcional con un origen (respaldos .bak de SQL Server) y diez destinos. Otros orígenes están en el plan.</p>
+    </article>
+    <article class="project">
+      <img class="shot" src="img/lindo-otto.webp" width="1000" height="625" alt="Lindo Otto con el catálogo de programas y el editor de código" loading="lazy">
+      <div class="tag">Educación · Escritorio y hardware</div>
+      <h3>Lindo Otto</h3>
+      <p>Programa de Windows para que niñas y niños programen un robot Otto con piezas visuales o con código, y lo carguen por USB.</p>
+      <ul class="facts">
+        <li><strong>Instalador con todo incluido:</strong> compila sin internet y sin instalar Arduino.</li>
+        <li><strong>Piezas visuales</strong> que muestran al lado el código que generan.</li>
+        <li><strong>Tecnología:</strong> Electron, Blockly y Arduino.</li>
+      </ul>
+      <p class="note">Estado: instalador listo. Falta probar la pantalla de calibración con un robot real.</p>
+    </article>
+  </section>
+
+  <section id="demostraciones">
+    <h2>Demostraciones que puedes abrir</h2>
 
     <article class="project">
+      <img class="shot" src="img/tienda.webp" width="1000" height="625" alt="Portada de la tienda de demostración Brillo de Feria" loading="lazy">
+      <div class="tag">Comercio · Catálogo web</div>
+      <h3>Brillo de Feria</h3>
+      <p>Catálogo web para un negocio de productos de aseo. El cliente arma su pedido en el celular y lo envía listo por WhatsApp.</p>
+      <ul class="facts">
+        <li>Ofertas, packs, búsqueda y opción de despacho o retiro.</li>
+        <li>Se instala en el celular y no necesita servidor.</li>
+      </ul>
+      <p class="note">Estado: demostración con precios y tamaños de ejemplo.</p>
+      <p class="cta"><a class="btn" href="https://scott-diaz-urrea.github.io/tienda-aseo/">Abrir demostración</a></p>
+    </article>
+    <article class="project">
+      <img class="shot" src="img/propconnect.webp" width="1000" height="625" alt="Portada del prototipo inmobiliario PropConnect" loading="lazy">
       <div class="tag">Inmobiliario · Marketplace</div>
       <h3>PropConnect</h3>
-      <p>Prototipo de marketplace inmobiliario para arrendar y comprar en Chile. Búsqueda primero, tarjetas con foto protagonista, alternancia entre lista y mapa con precios en los pines, y etiquetas de estado como «Nuevo» o «Verificado».</p>
+      <p>Prototipo de marketplace para arrendar y comprar en Chile, con búsqueda, mapa con precios, visitas y carpeta de arriendo.</p>
       <ul class="facts">
-        <li>Diseño basado en un estudio de patrones de los principales portales de la región.</li>
-        <li>Prototipo navegable en un solo archivo, fácil de mostrar a socios o inversionistas.</li>
+        <li>Diseño basado en un estudio de los principales portales de la región.</li>
+        <li>Pensado para validar la idea antes de invertir en la plataforma completa.</li>
       </ul>
-      <p class="note">Estado: prototipo navegable para validar la idea antes de desarrollar la plataforma completa.</p>
+      <p class="note">Estado: prototipo navegable con datos ficticios.</p>
+      <p class="cta"><a class="btn" href="https://scott-diaz-urrea.github.io/propconnect/">Abrir prototipo</a></p>
     </article>
   </section>
 
