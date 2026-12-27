@@ -1,5 +1,5 @@
 // Dirección /exec de tu Apps Script (ver servidor/README.md). Vacía: la página usa solo WhatsApp.
-const AGENDA='';
+const AGENDA='https://script.google.com/macros/s/AKfycbw7UMgBhiTR3HF6h4gzdz0s4WG_kRVeTcSM7jhpZU-KszaDNh-LwjQRrNjbdOhz4U7V/exec';
 {
 // Al abrir el archivo desde tu computador se activa una prueba que no envía nada.
 const prueba=!AGENDA&&location.protocol==='file:',$=i=>document.getElementById(i);

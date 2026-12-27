@@ -1,5 +1,5 @@
 // Agenda, correos y registro de clientes del portafolio. Corre en la cuenta de Google del dueño (Apps Script).
-// Instalación: ver servidor/README.md. Ejecuta instalar() una vez.
+// Instalación: ver servidor/README.md. Se instala sola en la primera visita.
 const CONF = {
   nombre: 'Brian Scott Diaz',
   sitio: 'https://scott-diaz-urrea.github.io/portafolio-profesional/',
@@ -22,7 +22,7 @@ const NECESIDADES = ['una página web', 'reservas en línea', 'un catálogo con 
 const COLUMNAS = ['Fecha', 'Estado', 'Nombre', 'Correo', 'Teléfono', 'Negocio', 'Necesita', 'Reunión', 'Enlace', 'Cotización', 'Recordatorio', 'Notas'];
 const ZONA = 'America/Santiago';
 
-function doGet() { return json_(proteger_(() => ({ ok: true, horas: horasLibres_() }))); }
+function doGet() { return json_(proteger_(() => { lista_(); return { ok: true, horas: horasLibres_() }; })); }
 
 function doPost(e) {
   return json_(proteger_(() => {
@@ -30,6 +30,7 @@ function doPost(e) {
     if (texto.length > 5000) throw falla_('Solicitud demasiado larga.');
     let d; try { d = JSON.parse(texto); } catch (x) { throw falla_('Solicitud inválida.'); }
     if (d.sitio_web) return { ok: true };            // trampa para robots
+    lista_();
     const p = persona_(d);
     if (d.accion === 'reservar') return reservar_(p, d);
     if (d.accion === 'cotizar') return cotizar_(p, d);
@@ -53,14 +54,16 @@ function reservar_(p, d) {
       conferenceData: { createRequest: { requestId: Utilities.getUuid(), conferenceSolutionKey: { type: 'hangoutsMeet' } } }
     }, 'primary', { conferenceDataVersion: 1, sendUpdates: 'all' });
     const enlace = ev.hangoutLink || '', cuando = bonita_(ini);
-    guardar_({ Estado: 'Reunión agendada', p: p, Necesita: d.necesidad, 'Reunión': ini, Enlace: enlace });
-    correo_(p.correo, 'Nuestra conversación: ' + cuando, 'Hola ' + p.nombre + ':', [
+    // La reunión ya existe: si algo de aquí falla, se avisa al dueño y no al cliente.
+    const fallos = [], intenta = (que, f) => { try { f(); } catch (e) { console.error(que, e); fallos.push(que); } };
+    intenta('anotar en la planilla', () => guardar_({ Estado: 'Reunión agendada', p: p, Necesita: d.necesidad, 'Reunión': ini, Enlace: enlace }));
+    intenta('enviar la confirmación', () => correo_(p.correo, 'Nuestra conversación: ' + cuando, 'Hola ' + p.nombre + ':', [
       'Quedamos para conversar 30 minutos sobre lo que necesitas: ' + d.necesidad + '.',
       cuando.charAt(0).toUpperCase() + cuando.slice(1) + ', hora de Chile, por videollamada.',
       'Para aprovecharla, piensa en el proceso que más tiempo te quita y ten a mano un ejemplo.',
       'Si necesitas cambiar la hora, responde este correo.'
-    ], enlace && ['Entrar a la videollamada', enlace]);
-    correo_(yo_(), 'Reunión nueva: ' + p.nombre + ', ' + cuando, p.nombre + ' agendó contigo', ficha_(p).concat(['Necesita: ' + d.necesidad, cuando]), enlace && ['Entrar a la videollamada', enlace]);
+    ], enlace && ['Entrar a la videollamada', enlace]));
+    intenta('avisarte', () => correo_(yo_(), 'Reunión nueva: ' + p.nombre + ', ' + cuando, p.nombre + ' agendó contigo', ficha_(p).concat(['Necesita: ' + d.necesidad, cuando], fallos.length ? ['Atención, no se pudo: ' + fallos.join(', ') + '.'] : []), enlace && ['Entrar a la videollamada', enlace]));
     return { ok: true, cuando: cuando };
   } finally { candado.releaseLock(); }
 }
@@ -125,7 +128,7 @@ function informeDiario() {
   correo_(yo_(), 'Tu día: ' + hoyR.length + ' reuniones, ' + sigue.length + ' por retomar', 'Buenos días', [].concat(hoyR.length ? ['Reuniones de hoy:'].concat(hoyR) : [], sigue.length ? ['Conviene escribirles (más de 3 días sin avance):'].concat(sigue) : []), ['Abrir mi planilla', SpreadsheetApp.openById(prop_('HOJA')).getUrl()]);
 }
 
-// Ejecuta esta función una sola vez, desde el editor.
+// Crea la planilla y los avisos automáticos. Se puede repetir sin duplicar nada.
 function instalar() {
   const P = PropertiesService.getScriptProperties();
   if (!P.getProperty('HOJA')) P.setProperty('HOJA', SpreadsheetApp.create('Clientes del portafolio').getId());
@@ -135,6 +138,7 @@ function instalar() {
   ScriptApp.getProjectTriggers().forEach(t => { if (['recordatorios', 'informeDiario'].indexOf(t.getHandlerFunction()) >= 0) ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('recordatorios').timeBased().everyHours(1).create();
   ScriptApp.newTrigger('informeDiario').timeBased().everyDays(1).atHour(8).create();
+  P.setProperty('LISTO', '1');
   Logger.log('Listo. Horas libres encontradas: ' + horasLibres_().length + '. Planilla: ' + SpreadsheetApp.openById(prop_('HOJA')).getUrl());
 }
 
@@ -168,6 +172,14 @@ const min_ = t => { const p = t.split(':').map(Number); return p[0] * 60 + p[1];
 const fecha_ = h => Utilities.parseDate(h, ZONA, "yyyy-MM-dd'T'HH:mm");
 const peso_ = n => '$' + String(n).replace(/\B(?=(\d{3})+$)/g, '.');
 const prop_ = k => PropertiesService.getScriptProperties().getProperty(k);
+// Si falta instalar, se instala sola en la primera visita.
+function lista_() {
+  if (prop_('LISTO')) return;
+  const candado = LockService.getScriptLock(); candado.waitLock(20000);
+  try { if (!prop_('LISTO')) instalar(); }
+  catch (e) { console.error('instalar', e); throw falla_('La agenda aún no está lista. Escríbeme por WhatsApp.'); }
+  finally { candado.releaseLock(); }
+}
 const hoja_ = () => SpreadsheetApp.openById(prop_('HOJA')).getSheets()[0];
 const yo_ = () => Session.getEffectiveUser().getEmail();
 function bonita_(d) {
