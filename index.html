@@ -1,209 +1,133 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-CL">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Brian Scott Diaz Urrea · Software a medida</title>
-<meta name="description" content="Desarrollo de software a medida para pymes y clínicas en Chile: sistemas de gestión, agendas con WhatsApp y plataformas web.">
-<meta property="og:title" content="Brian Scott Diaz Urrea · Software a medida">
-<meta property="og:description" content="Sistemas de gestión, automatización y plataformas web para pymes y clínicas en Chile.">
+<title>Brian Scott Diaz Urrea · Software hecho para tu negocio</title>
+<meta name="description" content="Páginas web, reservas, catálogos con pedidos por WhatsApp y sistemas de gestión para negocios en Chile. Mira sistemas reales y conversemos el tuyo.">
+<meta name="theme-color" content="#16060c">
+<meta property="og:title" content="Software hecho para tu negocio">
+<meta property="og:description" content="Páginas, reservas, catálogos y sistemas a la medida, directamente con quien los construye.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://scott-diaz-urrea.github.io/portafolio-profesional/">
-<meta property="og:image" content="https://scott-diaz-urrea.github.io/portafolio-profesional/img/agendadental.webp">
+<meta property="og:image" content="https://scott-diaz-urrea.github.io/portafolio-profesional/img/portada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316060c'/%3E%3Cpath d='M9 8l14 3v10L9 24z' fill='%23ff4326'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..800&display=swap">
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.className='js'</script>
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="#inicio">Brian Scott Diaz Urrea</a>
-  <nav>
-    <a href="#servicios">Servicios</a>
-    <a href="#trayectoria">Trayectoria</a>
-    <a href="#proyectos">Proyectos</a>
-    <a href="#proceso">Cómo trabajo</a>
-    <a class="btn small" href="#contacto">Contacto</a>
-  </nav>
+<a class="saltar" href="#servicios">Ir al contenido</a>
+<header class="portada" id="inicio">
+  <div class="menu">
+    <a class="marca" href="#inicio">Brian Scott Diaz</a>
+    <nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#experiencia">Experiencia</a><a href="#proceso">Cómo trabajo</a><a class="boton chico" href="#contacto">Conversemos</a></nav>
+  </div>
+  <div class="titular">
+    <h1>Software hecho para tu negocio</h1>
+    <p>Páginas, reservas, catálogos y sistemas a la medida. Hablas directamente con quien los construye.</p>
+  </div>
+  <div class="escena" role="group" aria-label="Sistemas de ejemplo. Usa las flechas para cambiar" tabindex="0">
+    <div class="giro">
+<figure class="carta" data-i="0"><img src="img/propiedades.webp" width="1200" height="750" alt="Pantalla de ejemplo para propiedades" draggable="false"><img class="reflejo" src="img/propiedades.webp" width="1200" height="750" alt="" aria-hidden="true" draggable="false"></figure>
+<figure class="carta" data-i="1"><img src="img/tienda.webp" width="1200" height="750" alt="Pantalla de ejemplo para tiendas" draggable="false"><img class="reflejo" src="img/tienda.webp" width="1200" height="750" alt="" aria-hidden="true" draggable="false"></figure>
+<figure class="carta" data-i="2"><img src="img/clinica.webp" width="1200" height="750" alt="Pantalla de ejemplo para clínicas" draggable="false"><img class="reflejo" src="img/clinica.webp" width="1200" height="750" alt="" aria-hidden="true" draggable="false"></figure>
+<figure class="carta" data-i="3"><img src="img/erp.webp" width="1200" height="750" alt="Pantalla de ejemplo para pymes" draggable="false"><img class="reflejo" src="img/erp.webp" width="1200" height="750" alt="" aria-hidden="true" draggable="false"></figure>
+<figure class="carta" data-i="4"><img src="img/salon.webp" width="1200" height="750" alt="Pantalla de ejemplo para salones" draggable="false"><img class="reflejo" src="img/salon.webp" width="1200" height="750" alt="" aria-hidden="true" draggable="false"></figure>
+<figure class="carta" data-i="5"><img src="img/migrador.webp" width="1200" height="750" alt="Pantalla de ejemplo para empresas" draggable="false"><img class="reflejo" src="img/migrador.webp" width="1200" height="750" alt="" aria-hidden="true" draggable="false"></figure>
+    </div>
+  </div>
+  <div class="mando">
+    <button type="button" class="flecha" id="antes" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <div class="tipos" role="group" aria-label="Tipo de negocio"><button type="button" data-i="0" aria-pressed="false">Propiedades</button><button type="button" data-i="1" aria-pressed="false">Tiendas</button><button type="button" data-i="2" aria-pressed="false">Clínicas</button><button type="button" data-i="3" aria-pressed="false">Pymes</button><button type="button" data-i="4" aria-pressed="false">Salones</button><button type="button" data-i="5" aria-pressed="false">Empresas</button></div>
+    <button type="button" class="flecha" id="despues" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+  </div>
+  <div class="fichas">
+<article class="ficha" data-i="0"><h2>Un sitio que se ve tan bien como lo que vendes</h2><p>Fotos grandes, mapa con precios, visitas y carpeta de arriendo.</p><p><a class="enlace" href="https://scott-diaz-urrea.github.io/propconnect/">Abrir y probar</a></p><p class="estado">PropConnect. Prototipo navegable con datos ficticios.</p></article>
+<article class="ficha" data-i="1"><h2>Tu catálogo, con el pedido listo en WhatsApp</h2><p>Ofertas, packs y despacho o retiro, desde el celular del cliente.</p><p><a class="enlace" href="https://scott-diaz-urrea.github.io/tienda-aseo/">Abrir y probar</a></p><p class="estado">Brillo de Feria. Demostración con precios de ejemplo.</p></article>
+<article class="ficha" data-i="2"><h2>Cada hora, cada ficha y cada cobro en su lugar</h2><p>Reserva en línea, lista de espera, ficha con odontograma e informes.</p><p class="estado">AgendaDental. Demostración; WhatsApp y boleta están simulados.</p></article>
+<article class="ficha" data-i="3"><h2>Sabe qué vendiste, quién te debe y qué te falta</h2><p>Ventas, clientes, inventario y compras conectados entre sí.</p><p class="estado">ERP Modular. Demostración; la emisión ante el SII está simulada.</p></article>
+<article class="ficha" data-i="4"><h2>Tus clientes reservan mientras tú trabajas</h2><p>Eligen servicio, estilista y hora. Tú ves agenda, historial y caja.</p><p class="estado">AgendaPelo. Demostración; WhatsApp y boleta están simulados.</p></article>
+<article class="ficha" data-i="5"><h2>Moderniza tu sistema sin perder tus datos</h2><p>Traspaso desde SQL Server a otras bases, comprobado contra el original.</p><p class="estado">Migrador Universal. Hoy recibe respaldos .bak de SQL Server.</p></article>
+  </div>
 </header>
-
-<main id="inicio">
-  <section class="hero">
-    <p class="eyebrow">Technical Lead · Ingeniero .NET · Chile</p>
-    <h1>Software que ordena tu negocio y ahorra horas de trabajo manual.</h1>
-    <p class="lead">Lidero equipos y modernizo sistemas críticos de banca y seguros; también diseño y construyo sistemas web a la medida de pymes y clínicas: agendas, fichas, cobros, mensajería con WhatsApp y plataformas de publicación. Parto por entender cómo trabajas hoy y entrego algo que tu equipo pueda usar desde el primer día.</p>
-    <p class="cta">
-      <a class="btn" href="#contacto">Conversemos tu proyecto</a>
-      <a class="btn ghost" href="#proyectos">Ver proyectos</a>
-    </p>
+<main>
+  <section class="servicios" id="servicios">
+    <div class="fijo"><h2>Una idea clara. Una solución que usas todos los días.</h2><a class="boton" href="#contacto">Cuéntame tu idea</a></div>
+    <div class="lista"><details name="servicio" open><summary>Páginas web</summary><p>Para que te encuentren, entiendan qué haces y te escriban. Rápidas, claras y pensadas primero para el celular.</p></details><details name="servicio"><summary>Reservas en línea</summary><p>Tus clientes eligen día y hora sin llamarte. Con confirmación, lista de espera y agenda por persona.</p></details><details name="servicio"><summary>Catálogos con pedidos</summary><p>Tus productos ordenados y el pedido completo en tu WhatsApp, con cantidades, total y forma de entrega.</p></details><details name="servicio"><summary>Sistemas de gestión</summary><p>Clientes, ventas, inventario, cobros e informes en un solo lugar, con permisos para cada persona de tu equipo.</p></details><details name="servicio"><summary>Automatización</summary><p>Tareas repetidas que dejan de hacerse a mano: avisos, seguimientos, reportes y traspaso de información.</p></details><details name="servicio"><summary>Modernización</summary><p>Sistemas antiguos en .NET, VB6 o SQL Server que pasan a una versión actual por etapas, con los datos comprobados.</p></details></div>
   </section>
-
-  <section id="servicios">
-    <h2>Qué puedo hacer por ti</h2>
-    <div class="grid3">
-      <article class="card">
-        <h3>Sistemas de gestión</h3>
-        <p>Agenda, clientes, fichas, presupuestos y cobros en un solo lugar, con roles y respaldo de la información.</p>
-      </article>
-      <article class="card">
-        <h3>Automatización con WhatsApp</h3>
-        <p>Confirmaciones, recordatorios y reagendamiento por chat, respetando el consentimiento de cada persona.</p>
-      </article>
-      <article class="card">
-        <h3>Plataformas y marketplaces</h3>
-        <p>Sitios donde se publican, buscan y contactan ofertas: del prototipo navegable a una primera versión (MVP).</p>
-      </article>
+  <section class="experiencia" id="experiencia">
+    <div class="caja">
+      <h2>Experiencia de banca y seguros, al servicio de tu negocio</h2>
+      <p class="intro">Más de 10 años construyendo y modernizando sistemas críticos. Estos son resultados de proyectos en los que he trabajado; cada barra muestra lo que quedó respecto del punto de partida.</p>
+      <ul class="resultados"><li><p class="que"><strong>Tiempo de búsqueda</strong> al modernizar módulos antiguos</p><div class="barra" aria-hidden="true"><i style="width:40%"></i></div><p class="menos">60% menos</p></li><li><p class="que"><strong>Carga de soporte manual</strong> con un chatbot</p><div class="barra" aria-hidden="true"><i style="width:50%"></i></div><p class="menos">50% menos</p></li><li><p class="que"><strong>Costo de infraestructura en la nube</strong> en un sistema bancario</p><div class="barra" aria-hidden="true"><i style="width:60%"></i></div><p class="menos">40% menos</p></li><li><p class="que"><strong>Tiempo de respuesta de tickets</strong> con automatización</p><div class="barra" aria-hidden="true"><i style="width:70%"></i></div><p class="menos">30% menos</p></li></ul>
+      <details class="tray"><summary>Ver trayectoria y tecnologías</summary>
+        <div>
+          <section><h3>Tata Consultancy Services</h3><p>Senior Developer / Technical Lead, 2021 a la fecha. Seguros y banca.</p><ul><li>Dirección técnica de un core de seguros de vida que integra .NET con sistemas VB6 y ASP.</li><li>Migración de aplicaciones .NET Framework a microservicios con Docker en AWS y PostgreSQL.</li><li>Arquitecturas modulares, control de vulnerabilidades con Veracode y despliegues en Azure DevOps.</li></ul></section>
+          <section><h3>Ministerio de Vivienda y Urbanismo</h3><p>Full Stack Developer, hasta 2021. Sector público.</p><ul><li>APIs REST para conectar aplicaciones internas.</li><li>Chatbot de atención ciudadana con Microsoft Bot Framework y Azure.</li><li>Modernización de módulos a ASP.NET MVC.</li></ul></section>
+          <section><h3>Formación y tecnologías</h3><p>Ingeniero en Informática (Esucomex). Inglés B2 (EF SET).</p><p>.NET, C#, JavaScript, SQL Server, PostgreSQL, Oracle, Docker, AWS, Azure DevOps, API REST y SOAP, BPMN y Clean Architecture.</p><p>Los nombres de clientes de consultoría se omiten por confidencialidad.</p></section>
+        </div>
+      </details>
     </div>
   </section>
-
-  <section id="trayectoria">
-    <h2>Trayectoria</h2>
-    <p class="lead small">Más de 10 años como Technical Lead e ingeniero .NET, modernizando sistemas críticos de banca y seguros, y antes en el sector público.</p>
-
-    <div class="stats">
-      <div><strong>40%</strong><span>menos costo de infraestructura cloud en un sistema bancario</span></div>
-      <div><strong>30%</strong><span>menos tiempo de respuesta de tickets con automatización</span></div>
-      <div><strong>50%</strong><span>menos carga de soporte manual con un chatbot</span></div>
-      <div><strong>60%</strong><span>menos tiempo de búsqueda al modernizar módulos legacy</span></div>
-    </div>
-
-    <ol class="timeline">
-      <li>
-        <h3>Senior Developer / Technical Lead · Tata Consultancy Services</h3>
-        <p class="when">2021 – actual · proyectos de seguros y banca</p>
-        <ul class="facts">
-          <li>Diseño de arquitecturas modulares y escalables con servicios backend en .NET Core y frontend dinámico.</li>
-          <li>Dirección técnica de un core de seguros de vida, integrando componentes modernos con sistemas legacy (.NET, VB6, ASP) mediante capas de servicios desacopladas y Clean Architecture.</li>
-          <li>Migración de aplicaciones core de .NET Framework a microservicios en .NET 5, con Docker en AWS ECS y paso de bases de datos a PostgreSQL.</li>
-          <li>Control de calidad y remediación de vulnerabilidades con Veracode; despliegues y pruebas automatizados en Azure DevOps.</li>
-        </ul>
-      </li>
-      <li>
-        <h3>Full Stack Developer · Ministerio de Vivienda y Urbanismo (MINVU)</h3>
-        <p class="when">Hasta 2021 · sector público</p>
-        <ul class="facts">
-          <li>APIs REST para la interoperabilidad de aplicaciones internas.</li>
-          <li>Chatbot con Microsoft Bot Framework y Azure para atención ciudadana.</li>
-          <li>Modernización de módulos legacy a ASP.NET MVC.</li>
-        </ul>
-      </li>
-    </ol>
-
-    <h3 class="stack-title">Tecnologías</h3>
-    <ul class="chips">
-      <li>.NET 6+ / Core</li><li>C#</li><li>JavaScript</li><li>Microservicios</li><li>Clean Architecture</li>
-      <li>API REST / SOAP</li><li>SQL Server</li><li>PostgreSQL</li><li>Oracle</li>
-      <li>Docker</li><li>AWS (ECS, S3)</li><li>Azure DevOps</li><li>Veracode</li><li>BPMN</li>
-    </ul>
-    <p class="note">Ingeniero en Informática (Esucomex). Inglés B2 (EF SET). Los nombres de los clientes de consultoría se omiten por confidencialidad.</p>
+  <section class="proceso" id="proceso">
+    <h2>Lo pruebas y lo corriges antes de que esté terminado</h2>
+    <ol><li><h3>Conversamos</h3><p>Me cuentas cómo trabajas y qué te quita tiempo.</p></li><li><h3>Lo pruebas</h3><p>Te muestro una versión navegable para corregir temprano.</p></li><li><h3>Lo construyo</h3><p>Entregas por etapas, con pruebas en cada avance.</p></li><li><h3>Te acompaño</h3><p>Puesta en marcha, capacitación y mejoras.</p></li></ol>
+    <p>Siempre te digo qué está listo, qué es una simulación y qué falta para usarlo con datos reales.</p>
   </section>
-
-  <section id="proyectos">
-    <h2>Proyectos propios</h2>
-    <p class="lead small">Las capturas usan datos ficticios. El código de AgendaDental, ERP Modular y Migrador Universal es privado; puedo mostrarlos funcionando en una reunión.</p>
-
-    <article class="project">
-      <img class="shot" src="img/agendadental.webp" width="1000" height="625" alt="Agenda del día de AgendaDental con citas, ocupación y cobros, con datos ficticios" loading="lazy">
-      <div class="tag">Salud · Gestión</div>
-      <h3>AgendaDental</h3>
-      <p>Software de gestión para clínicas dentales y estéticas: agenda con varios profesionales, ficha clínica con odontograma, reserva en línea, presupuestos con pagos parciales e informes.</p>
-      <ul class="facts">
-        <li><strong>Menos llamadas:</strong> el paciente confirma, cancela o reagenda por chat.</li>
-        <li><strong>Menos cupos perdidos:</strong> lista de espera, recordatorios y series de citas.</li>
-        <li><strong>Ficha clínica protegida:</strong> el historial no se puede modificar ni borrar, con registro de accesos.</li>
-        <li><strong>Datos separados por clínica</strong>, verificación en dos pasos y copias de seguridad diarias.</li>
-        <li><strong>Calidad:</strong> más de 160 pruebas automáticas del servidor.</li>
-      </ul>
-      <p class="note">Estado: versión de demostración completa. WhatsApp y la boleta electrónica funcionan en modo simulado; falta conectarlos y probarlos con proveedores reales.</p>
-    </article>
-    <article class="project">
-      <img class="shot" src="img/erp.webp" width="1000" height="625" alt="Inicio del ERP Modular con ventas, cobros y productos con stock bajo, con datos ficticios" loading="lazy">
-      <div class="tag">Pymes · Administración</div>
-      <h3>ERP Modular</h3>
-      <p>Sistema para pymes chilenas que reúne clientes, oportunidades, cotizaciones, boletas, facturas, inventario y compras.</p>
-      <ul class="facts">
-        <li><strong>Pensado para Chile:</strong> validación de RUT, IVA 19% y documentos con correlativo.</li>
-        <li><strong>Inventario conectado:</strong> recibir una compra sube el stock y actualiza el costo.</li>
-        <li><strong>Roles y auditoría:</strong> cada persona ve lo suyo y queda registro de quién cambió qué.</li>
-        <li><strong>Tecnología:</strong> Next.js, React y PostgreSQL, con pruebas automáticas en cada cambio.</li>
-      </ul>
-      <p class="note">Estado: funciona como demostración. La emisión ante el SII está simulada; falta certificarla con un proveedor autorizado.</p>
-    </article>
-    <article class="project">
-      <img class="shot" src="img/migrador.webp" width="1000" height="625" alt="Primer paso del asistente web del Migrador: subir un respaldo de SQL Server" loading="lazy">
-      <div class="tag">Datos · Modernización</div>
-      <h3>Migrador Universal</h3>
-      <p>Lleva un respaldo de SQL Server a otros motores y formatos, como PostgreSQL, MySQL, SQLite, Excel, JSON o CSV, con un asistente web paso a paso.</p>
-      <ul class="facts">
-        <li><strong>Comprobación valor por valor:</strong> al terminar compara lo copiado con el original.</li>
-        <li><strong>Sin cambios silenciosos:</strong> lo que no se puede convertir queda anotado en un informe.</li>
-        <li><strong>Privado:</strong> todo ocurre en el equipo donde se ejecuta.</li>
-      </ul>
-      <p class="note">Estado: funcional con un origen (respaldos .bak de SQL Server) y diez destinos. Otros orígenes están en el plan.</p>
-    </article>
-    <article class="project">
-      <img class="shot" src="img/lindo-otto.webp" width="1000" height="625" alt="Lindo Otto con el catálogo de programas y el editor de código" loading="lazy">
-      <div class="tag">Educación · Escritorio y hardware</div>
-      <h3>Lindo Otto</h3>
-      <p>Programa de Windows para que niñas y niños programen un robot Otto con piezas visuales o con código, y lo carguen por USB.</p>
-      <ul class="facts">
-        <li><strong>Instalador con todo incluido:</strong> compila sin internet y sin instalar Arduino.</li>
-        <li><strong>Piezas visuales</strong> que muestran al lado el código que generan.</li>
-        <li><strong>Tecnología:</strong> Electron, Blockly y Arduino.</li>
-      </ul>
-      <p class="note">Estado: instalador listo. Falta probar la pantalla de calibración con un robot real.</p>
-    </article>
+  <section class="gusto">
+    <div class="cab"><h2>Lo que construyo por gusto</h2><a class="enlace" href="https://scott-diaz-urrea.github.io/portafolio-personal/">Ver todos</a></div>
+    <div class="galeria"><a href="https://scott-diaz-urrea.github.io/carbon-lector/"><img src="img/leo.webp" width="800" height="500" loading="lazy" alt=""><strong>LEO</strong><span>App escolar gratuita con un mundo 3D</span></a><a href="https://scott-diaz-urrea.github.io/kit-virtual/"><img src="img/kit-virtual.webp" width="800" height="500" loading="lazy" alt=""><strong>Kit Virtual</strong><span>Modelos 3D que se arman pieza a pieza</span></a><div><img src="img/lindo-otto.webp" width="800" height="500" loading="lazy" alt=""><strong>Lindo Otto</strong><span>Para que niños programen un robot</span></div><a href="https://scott-diaz-urrea.github.io/blackjack-lab/"><img src="img/blackjack.webp" width="800" height="500" loading="lazy" alt=""><strong>Laboratorio de Blackjack</strong><span>Simulador con dinero ficticio</span></a></div>
   </section>
-
-  <section id="demostraciones">
-    <h2>Demostraciones que puedes abrir</h2>
-
-    <article class="project">
-      <img class="shot" src="img/tienda.webp" width="1000" height="625" alt="Portada de la tienda de demostración Brillo de Feria" loading="lazy">
-      <div class="tag">Comercio · Catálogo web</div>
-      <h3>Brillo de Feria</h3>
-      <p>Catálogo web para un negocio de productos de aseo. El cliente arma su pedido en el celular y lo envía listo por WhatsApp.</p>
-      <ul class="facts">
-        <li>Ofertas, packs, búsqueda y opción de despacho o retiro.</li>
-        <li>Se instala en el celular y no necesita servidor.</li>
-      </ul>
-      <p class="note">Estado: demostración con precios y tamaños de ejemplo.</p>
-      <p class="cta"><a class="btn" href="https://scott-diaz-urrea.github.io/tienda-aseo/">Abrir demostración</a></p>
-    </article>
-    <article class="project">
-      <img class="shot" src="img/propconnect.webp" width="1000" height="625" alt="Portada del prototipo inmobiliario PropConnect" loading="lazy">
-      <div class="tag">Inmobiliario · Marketplace</div>
-      <h3>PropConnect</h3>
-      <p>Prototipo de marketplace para arrendar y comprar en Chile, con búsqueda, mapa con precios, visitas y carpeta de arriendo.</p>
-      <ul class="facts">
-        <li>Diseño basado en un estudio de los principales portales de la región.</li>
-        <li>Pensado para validar la idea antes de invertir en la plataforma completa.</li>
-      </ul>
-      <p class="note">Estado: prototipo navegable con datos ficticios.</p>
-      <p class="cta"><a class="btn" href="https://scott-diaz-urrea.github.io/propconnect/">Abrir prototipo</a></p>
-    </article>
-  </section>
-
-  <section id="proceso">
-    <h2>Cómo trabajo</h2>
-    <ol class="steps">
-      <li><strong>Entender.</strong> Conversamos sobre tu operación y qué te quita tiempo hoy.</li>
-      <li><strong>Prototipar.</strong> Te muestro algo navegable temprano, para corregir antes de construir.</li>
-      <li><strong>Construir.</strong> Desarrollo por etapas, con pruebas automáticas y entregas que puedes usar.</li>
-      <li><strong>Acompañar.</strong> Puesta en marcha, capacitación y mejoras según el uso real.</li>
-    </ol>
-    <p class="note">Transparencia ante todo: te digo qué está listo, qué es una simulación y qué falta para operar con datos reales.</p>
-  </section>
-
-  <section id="contacto" class="contact">
-    <h2>Contacto</h2>
-    <p>Cuéntame brevemente qué necesitas y te respondo con una propuesta de siguiente paso.</p>
-    <p class="cta">
-      <a class="btn" href="https://wa.me/56936147926?text=Hola%20Brian%2C%20vi%20tu%20portafolio%20y%20quiero%20conversar%20un%20proyecto.">WhatsApp +56 9 3614 7926</a>
-      <a class="btn ghost" href="mailto:scott.urrea@gmail.com">scott.urrea@gmail.com</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/brian-scott-diaz-urrea-2a6b988a/" rel="noopener">LinkedIn</a>
-    </p>
+  <section class="contacto" id="contacto">
+    <div><h2>Hablemos de tu proyecto</h2><p>Déjame tres datos y se abrirá WhatsApp con el mensaje escrito. Tú decides si lo envías.</p>
+      <p class="otros"><a href="tel:+56936147926">+56 9 3614 7926</a><a href="mailto:scott.urrea@gmail.com">scott.urrea@gmail.com</a><a href="https://www.linkedin.com/in/brian-scott-diaz-urrea-2a6b988a/">LinkedIn</a><a href="https://github.com/Scott-Diaz-Urrea">GitHub</a></p></div>
+    <form id="mensaje">
+      <label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="name" maxlength="60">
+      <label for="negocio">Tu negocio o idea</label><input id="negocio" name="negocio" maxlength="80" placeholder="Por ejemplo, una cafetería">
+      <label for="necesidad">Lo que necesitas</label><select id="necesidad"><option>una página web</option><option>reservas en línea</option><option>un catálogo con pedidos</option><option>un sistema de gestión</option><option>automatizar tareas</option><option>modernizar un sistema antiguo</option><option>orientación, aún no lo tengo claro</option></select>
+      <button class="boton" type="submit">Continuar en WhatsApp</button>
+    </form>
   </section>
 </main>
-
-<footer>© <span id="y"></span> Brian Scott Diaz Urrea · Santiago, Chile</footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+<footer>© 2026 Brian Scott Diaz Urrea, Santiago de Chile. Las pantallas de ejemplo usan datos ficticios.</footer>
+<script>
+{
+const $=s=>[...document.querySelectorAll(s)],cartas=$('.carta'),tipos=$('.tipos button'),fichas=$('.ficha'),N=cartas.length;
+const escena=document.querySelector('.escena'),giro=document.querySelector('.giro'),tira=document.querySelector('.tipos');
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let n=0,reloj=0;
+const ver=k=>{
+  n=(k+N)%N;
+  cartas.forEach((c,i)=>{let d=(i-n+N)%N;if(d>N/2)d-=N;const a=Math.abs(d);
+    c.style.transform=`translateX(${d*62}%) translateZ(${-a*190}px) rotateY(${d*-26}deg)`;
+    c.style.zIndex=10-a;c.style.opacity=a>2?0:1;c.style.setProperty('--sombra',a*.3);c.classList.toggle('centro',!a);c.setAttribute('aria-hidden',a>0)});
+  tipos.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+  fichas.forEach((f,i)=>f.classList.toggle('ver',i===n));
+  const b=tipos[n];tira.scrollTo({left:b.offsetLeft-(tira.clientWidth-b.offsetWidth)/2,behavior:quieto?'auto':'smooth'});
+};
+const parar=()=>{clearInterval(reloj);reloj=0},ir=k=>{parar();ver(k)};
+tipos.forEach((b,i)=>b.addEventListener('click',()=>ir(i)));
+document.getElementById('antes').addEventListener('click',()=>ir(n-1));
+document.getElementById('despues').addEventListener('click',()=>ir(n+1));
+escena.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();ir(n-1)}if(e.key==='ArrowRight'){e.preventDefault();ir(n+1)}});
+let x0=null;
+escena.addEventListener('pointerdown',e=>{x0=e.clientX;parar()});
+addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;
+  if(Math.abs(dx)>40)ir(n+(dx<0?1:-1));else{const c=e.target.closest&&e.target.closest('.carta');if(c)ir(+c.dataset.i)}});
+addEventListener('pointercancel',()=>{x0=null});
+if(!quieto&&matchMedia('(hover:hover)').matches)document.querySelector('.portada').addEventListener('pointermove',e=>{
+  giro.style.transform=`rotateY(${(e.clientX/innerWidth-.5)*7}deg) rotateX(${(e.clientY/innerHeight-.5)*-4}deg)`});
+ver(0);
+if(!quieto)reloj=setInterval(()=>{if(!document.hidden&&scrollY<innerHeight*.6)ver(n+1)},5000);
+document.getElementById('mensaje').addEventListener('submit',e=>{
+  e.preventDefault();const v=i=>document.getElementById(i).value.trim();
+  const m='Hola Brian'+(v('nombre')?', soy '+v('nombre'):'')+'. '+(v('negocio')?'Mi negocio o idea: '+v('negocio')+'. ':'')+'Necesito '+v('necesidad')+'.';
+  location.href='https://wa.me/56936147926?text='+encodeURIComponent(m)});
+}
+</script>
 </body>
 </html>

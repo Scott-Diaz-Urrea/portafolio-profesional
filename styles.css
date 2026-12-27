@@ -1,50 +1,99 @@
-:root{--bg:#f7f8fa;--card:#fff;--ink:#16202e;--soft:#5a6678;--line:#e1e5ec;--brand:#0f766e;--brand-ink:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1420;--card:#161e2d;--ink:#e8edf5;--soft:#9aa7ba;--line:#26314a;--brand:#2dd4bf;--brand-ink:#06201c}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main,.top,footer{max-width:960px;margin:0 auto;padding-left:20px;padding-right:20px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
-.brand{font-weight:700;color:var(--ink);text-decoration:none}
-nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-nav a{color:var(--soft);text-decoration:none;font-size:15px}
-nav a:hover{color:var(--ink)}
-.hero{padding:56px 0 40px}
-.eyebrow{color:var(--brand);font-weight:600;font-size:14px;margin:0 0 10px}
-h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:0 0 16px}
-h2{font-size:26px;margin:0 0 20px}
-h3{margin:0 0 8px;font-size:20px}
-.lead{font-size:18px;color:var(--soft);max-width:680px}
-section{padding:36px 0}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 0}
-.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);padding:12px 20px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--brand)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn.small{padding:7px 14px;font-size:14px;color:var(--brand-ink)}
-.btn:hover{filter:brightness(1.08)}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card,.project{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-.card p{margin:0;color:var(--soft)}
-.project{margin-bottom:20px}
-.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--brand);margin-bottom:8px}
-.facts{padding-left:20px;margin:12px 0}
-.facts li{margin:6px 0}
-.note{color:var(--soft);font-size:14px;border-left:3px solid var(--brand);padding-left:12px;margin:14px 0 0}
-.steps{padding-left:22px}
-.steps li{margin:10px 0}
-.contact{border-top:1px solid var(--line)}
-footer{color:var(--soft);font-size:14px;padding-top:24px;padding-bottom:40px;border-top:1px solid var(--line)}
-@media (max-width:560px){.hero{padding-top:32px}.btn{width:100%;text-align:center}.btn.small{width:auto}}
-.lead.small{font-size:16px;margin:0 0 20px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:28px}
-.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.stats strong{display:block;font-size:34px;line-height:1.1;color:var(--brand)}
-.stats span{color:var(--soft);font-size:14px}
-.timeline{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--line)}
-.timeline li{margin:0 0 24px;padding-left:16px}
-.when{color:var(--soft);font-size:14px;margin:0}
-.stack-title{margin-top:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 8px}
-.chips li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
-.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;margin-bottom:18px}
-@media (min-width:800px){.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:26px;grid-template-rows:repeat(6,auto) 1fr}.project>*{grid-column:2}.project>.shot{grid-column:1;grid-row:1/span 7;align-self:start;margin:0}.project>.tag,.project>.cta{justify-self:start}}
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:dark;--noche:#16060c;--vino:#3a0a1b;--fuego:#ff4326;--rubor:#ffd3c7;--claro:#fff5f1;--lado:max(5vw,18px)}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--noche);color:var(--claro);font:300 17px/1.6 Geologica,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0}ul,ol{padding:0;list-style:none}
+img,svg{display:block;max-width:100%}img{height:auto}
+h1,h2{font-weight:500;line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
+h2{font-size:clamp(34px,4.7vw,68px)}h3{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+a{color:inherit;text-underline-offset:5px}
+:focus-visible{outline:3px solid var(--rubor);outline-offset:4px}
+.saltar{position:absolute;left:-999px}.saltar:focus{left:12px;top:12px;background:#fff;color:#000;padding:12px;z-index:30}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 28px;border:0;border-radius:99px;background:var(--claro);color:var(--noche);font:600 17px/1.2 Geologica,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.boton:hover{background:var(--rubor);transform:scale(1.03)}
+.chico{min-height:44px;padding:8px 20px;font-size:15px}
+.enlace{font-weight:600;display:inline-block;padding:9px 0}
+.portada{position:relative;overflow:hidden;padding-bottom:clamp(44px,5vw,76px);background:radial-gradient(75% 46% at 50% 56%,#ff5a2f 0,#e02a2b 22%,#8a1230 48%,#3a0a1b 74%,#16060c 100%)}
+.menu{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px var(--lado)}
+.marca{font-weight:700;font-size:18px;letter-spacing:-.02em;text-decoration:none}
+nav{display:flex;align-items:center;gap:28px;font-size:16px;font-weight:400}
+nav a:not(.boton){text-decoration:none}nav a:not(.boton):hover{text-decoration:underline}
+.titular{text-align:center;padding:clamp(22px,3.4vw,52px) var(--lado) 0}
+h1{font-size:clamp(44px,7.3vw,116px);max-width:12ch;margin:auto;line-height:.98}
+.titular p{font-size:clamp(17px,1.5vw,21px);max-width:40em;margin:20px auto 0;text-wrap:balance}
+.escena{perspective:1500px;margin-top:clamp(28px,3.4vw,52px);height:calc(min(56vw,860px)*.625 + 90px);touch-action:pan-y;cursor:grab;user-select:none;outline-offset:-6px}
+.escena:active{cursor:grabbing}
+.giro{position:relative;height:100%;width:min(56vw,860px);margin:auto;transform-style:preserve-3d;transition:transform .35s ease-out}
+.carta{position:absolute;inset:0 0 auto;transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.carta>img:first-child{width:100%;border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 30px 70px rgba(30,0,10,.55)}
+.carta::before{content:"";position:absolute;left:0;top:0;width:100%;aspect-ratio:1.6;border-radius:14px;background:#2a0614;opacity:var(--sombra,0);transition:opacity .6s;z-index:1}
+.reflejo{position:absolute;top:calc(100% + 8px);left:0;width:100%;transform:scaleY(-1);border-radius:14px;opacity:.3;-webkit-mask:linear-gradient(to top,#000,transparent 22%);mask:linear-gradient(to top,#000,transparent 22%);pointer-events:none}
+.mando{display:flex;align-items:center;justify-content:center;gap:14px;padding:0 var(--lado);position:relative;z-index:12}
+.tipos{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:rgba(22,6,12,.72);border-radius:99px;padding:5px;position:relative}
+.tipos::-webkit-scrollbar{display:none}
+.tipos button{flex:none;min-height:44px;padding:8px 20px;border:0;border-radius:99px;background:none;color:var(--claro);font:500 16px Geologica,"Segoe UI",sans-serif;cursor:pointer}
+.tipos button[aria-pressed=true]{background:var(--claro);color:var(--noche)}
+.flecha{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:rgba(22,6,12,.72);cursor:pointer;display:grid;place-items:center}
+.flecha:hover{background:var(--noche)}
+.flecha svg{width:22px;fill:none;stroke:var(--claro);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.fichas{display:grid;gap:40px;text-align:center;padding:clamp(26px,3vw,42px) var(--lado) 0}
+.js .fichas{gap:0}.js .ficha{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .4s}.js .ficha.ver{visibility:visible;opacity:1}
+.ficha h2{font-size:clamp(26px,2.9vw,42px);max-width:22em;margin:auto}
+.ficha p{margin-top:12px;font-size:18px}.ficha .estado{font-size:15px;color:#f3c3b8}
+.servicios{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 7vw;padding:clamp(72px,9vw,150px) var(--lado);max-width:1500px;margin:auto}
+.fijo{position:sticky;top:60px;align-self:start}.fijo .boton{margin-top:32px;background:var(--fuego);color:#1c0408}.fijo .boton:hover{background:#ff6a50}
+.lista details{border-bottom:1px solid #6b2a3a}
+.lista summary{list-style:none;cursor:pointer;padding:20px 0;font-size:clamp(25px,2.9vw,42px);font-weight:500;letter-spacing:-.035em;line-height:1.15;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:color .2s}
+.lista summary::-webkit-details-marker{display:none}
+.lista summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) center/18px 2.5px no-repeat,linear-gradient(currentColor,currentColor) center/2.5px 18px no-repeat}
+.lista [open] summary{color:#ff7a5f}.lista [open] summary::after{background:linear-gradient(currentColor,currentColor) center/18px 2.5px no-repeat}
+.lista summary:hover{color:#ff7a5f}
+.lista p{padding:0 40px 28px 0;font-size:19px;max-width:36em}
+.experiencia{background:var(--rubor);color:#2a0613;padding:clamp(72px,8vw,136px) var(--lado)}
+.experiencia :focus-visible{outline-color:#a3142a}
+.caja{max-width:1360px;margin:auto}.experiencia h2{max-width:17ch}
+.intro{max-width:42em;margin-top:24px;font-size:19px;font-weight:400}
+.resultados{margin:clamp(36px,4.5vw,68px) 0 34px;display:grid;gap:26px}
+.resultados li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:8px 3vw;align-items:center}
+.que{font-weight:400;line-height:1.35}.que strong{display:block;font-weight:700;font-size:19px}
+.barra{height:54px;border-radius:8px;background:repeating-linear-gradient(115deg,#f3a896 0 3px,transparent 3px 11px);box-shadow:inset 0 0 0 2px #e98f7a;overflow:hidden}
+.barra i{display:block;height:100%;background:#c81e2c}
+.menos{font-size:clamp(24px,2.7vw,40px);font-weight:600;letter-spacing:-.04em;min-width:5.4em;text-align:right;white-space:nowrap}
+.tray summary{cursor:pointer;font-weight:600;font-size:18px;padding:10px 0;text-decoration:underline;text-underline-offset:5px}
+.tray>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:18px;font-weight:400;font-size:16px}
+.tray p{margin-top:10px}.tray ul{list-style:disc;padding-left:20px;margin-top:10px;display:grid;gap:8px}
+.proceso{background:#c81e2c;padding:clamp(72px,8vw,136px) var(--lado);font-weight:400}
+.proceso>*{max-width:1360px;margin-inline:auto}
+.proceso ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin-top:clamp(40px,5vw,76px);margin-bottom:44px}
+.proceso li{position:relative;padding-top:34px}
+.proceso li::before{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--claro)}
+.proceso li::after{content:"";position:absolute;top:7px;left:26px;right:-20px;height:2px;background:#ff9c8c}
+.proceso li:last-child::after{display:none}
+.proceso li p{margin-top:8px}
+.gusto{padding:clamp(72px,8vw,130px) var(--lado);max-width:1500px;margin:auto}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px}
+.galeria{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px}
+.galeria a{text-decoration:none}.galeria a:hover img{transform:translateY(-6px)}
+.galeria img{border-radius:12px;margin-bottom:14px;transition:transform .25s}
+.galeria strong{display:block;font-weight:600;font-size:19px}.galeria span{font-size:16px;color:#f3c3b8}
+.contacto{background:radial-gradient(90% 120% at 50% 118%,#ff5a2f 0,#d12430 28%,#7a1030 56%,#16060c 100%);padding:clamp(80px,9vw,150px) var(--lado) clamp(90px,11vw,180px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px 8vw}
+.contacto h2{font-size:clamp(42px,6vw,92px)}
+.contacto>div>p{font-size:19px;margin-top:22px;max-width:30em}
+.contacto .otros{display:grid;justify-items:start;margin-top:30px;font-weight:500}.otros a{padding:8px 0}
+form{background:var(--claro);color:#2a0613;border-radius:22px;padding:clamp(22px,3vw,40px);display:grid;gap:8px;align-self:start;color-scheme:light}
+label{font-weight:600;font-size:16px}
+input,select{font:400 17px Geologica,"Segoe UI",sans-serif;color:#2a0613;background:#ffe6de;border:0;border-radius:12px;min-height:54px;padding:10px 16px;width:100%;margin-bottom:12px}
+input::placeholder{color:#7d5058;opacity:1}
+form :focus-visible{outline-color:#c81e2c}
+form .boton{background:#c81e2c;color:#fff;min-height:60px;font-size:18px;margin-top:6px}form .boton:hover{background:#a3142a}
+footer{padding:28px var(--lado);font-size:15px;color:#e5b9ae}
+@media (max-width:900px){
+.servicios,.contacto,.tray>div{grid-template-columns:minmax(0,1fr)}.fijo{position:static}
+.galeria,.proceso ol{grid-template-columns:repeat(2,minmax(0,1fr))}.proceso li:nth-child(2)::after{display:none}
+.giro{width:80vw}.escena{height:calc(80vw*.625 + 66px)}
+.tipos{flex:1 1 auto}.flecha{display:none}
+.resultados li{grid-template-columns:minmax(0,1fr) auto}.barra{grid-column:1/-1;grid-row:2;height:40px}.menos{min-width:0;font-size:24px}
+}
+@media (max-width:620px){nav a:not(.boton){display:none}.lista p{padding-right:0}
+.portada{background:radial-gradient(150% 40% at 50% 54%,#ff5a2f 0,#e02a2b 22%,#8a1230 50%,#3a0a1b 76%,#16060c 100%)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
