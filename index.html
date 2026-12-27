@@ -126,7 +126,7 @@
     </form>
   </section>
 </main>
-<footer>© 2026 Brian Scott Diaz Urrea, Santiago de Chile. Las pantallas de ejemplo usan datos ficticios.</footer>
+<footer>© 2026 Brian Scott Diaz Urrea, Santiago de Chile. Las pantallas de ejemplo usan datos ficticios. <a href="privacidad.html">Privacidad</a></footer>
 <script>
 {
 const $=s=>[...document.querySelectorAll(s)],cartas=$('.carta'),tipos=$('.tipos button'),fichas=$('.ficha'),N=cartas.length;
@@ -155,7 +155,6 @@ addEventListener('pointercancel',()=>{x0=null});
 if(!quieto&&matchMedia('(hover:hover)').matches)document.querySelector('.portada').addEventListener('pointermove',e=>{
   giro.style.transform=`rotateY(${(e.clientX/innerWidth-.5)*7}deg) rotateX(${(e.clientY/innerHeight-.5)*-4}deg)`});
 ver(0);
-if(!quieto)reloj=setInterval(()=>{if(!document.hidden&&scrollY<innerHeight*.6)ver(n+1)},5000);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#contacto"]');if(!a)return;
   if(a.dataset.necesidad)document.getElementById('necesidad').value=a.dataset.necesidad;
   const c=document.getElementById('negocio');if(a.dataset.negocio&&(!c.value||c.dataset.auto)){c.value=a.dataset.negocio;c.dataset.auto='1'}});
@@ -203,5 +202,6 @@ document.getElementById('mensaje').addEventListener('submit',e=>{
   location.href='https://wa.me/56936147926?text='+encodeURIComponent(m)});
 }
 </script>
+<script src="agenda.js"></script>
 </body>
 </html>

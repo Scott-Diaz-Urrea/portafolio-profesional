@@ -169,6 +169,23 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:14px;font-si
 .dok{margin:auto 16px 18px;background:#ffc14d;border-radius:16px;padding:14px 16px;line-height:1.35}.dok b{display:block;font-weight:600}
 .vivo{display:none}
 @media (max-width:1080px) and (min-width:621px){.menu nav{gap:16px;font-size:15px}}
+[hidden]{display:none!important}
+.guia{background:var(--claro);color:#2a0613;border-radius:26px;padding:clamp(22px,3vw,38px);align-self:start;color-scheme:light;font-weight:400;min-height:470px;display:flex;flex-direction:column;gap:16px;scroll-margin-top:86px}
+.guia :focus-visible{outline-color:#c81e2c}.guia h3{font-size:clamp(24px,2.3vw,32px);font-weight:500;letter-spacing:-.035em;outline:0}
+.gpasos{display:flex;align-items:center;gap:14px;font-size:15px;font-weight:500}.gpasos i{flex:1;height:6px;border-radius:9px;background:#ffd9ce;overflow:hidden}.gpasos b{display:block;height:100%;background:#c81e2c;border-radius:9px}
+.guia button:not(.boton){font:500 17px/1.3 Geologica,"Segoe UI",sans-serif;color:#2a0613;border:0;cursor:pointer;border-radius:14px;background:#ffe6de;min-height:48px;transition:background .2s}.guia button:not(.boton):hover{background:#ffd3c7}
+.guia button[aria-pressed=true]{background:#c81e2c!important;color:#fff!important}
+.gops{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gops button{text-align:left;padding:14px 18px;min-height:64px}.gops :last-child{grid-column:1/-1}
+.gdias{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:-4px}.gdias button{flex:0 0 74px;padding:10px 0;font-size:14px!important}.gdias b{display:block;font-size:24px;font-weight:600;line-height:1.15}
+.ghoras{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.gmini{font-size:15px}.gres{background:#ffe6de;border-radius:14px;padding:14px 18px;font-weight:500}
+.gform{background:none;padding:0;border-radius:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}.gform label input{margin-top:6px;margin-bottom:10px}.gform>.gok,.gform>.gerr,.gform>.boton{grid-column:1/-1}
+.gok{display:flex;gap:12px;align-items:flex-start;margin:4px 0 8px}.gok input{flex:none;width:24px;min-height:24px;height:24px;margin:0;padding:0;accent-color:#c81e2c}.gok label{font-weight:400;font-size:15px;line-height:1.5}
+.trampa{position:absolute!important;left:-9999px;width:1px!important}.gerr{color:#a3142a;font-weight:600}.gprueba{background:#ffc14d;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:500}
+.guia .gvolver,.guia .gwa,.gwa{background:none!important;text-decoration:underline;text-underline-offset:4px;border:0;font:500 16px Geologica,"Segoe UI",sans-serif;min-height:44px;padding:4px 0;cursor:pointer;color:inherit;justify-self:start;align-self:flex-start}.guia .gwa{margin-top:auto}
+.glisto{width:76px;height:76px;border-radius:50%;background:#c81e2c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4.5 4.5L19 7'/%3E%3C/svg%3E") center/44px no-repeat}
+.cmail{margin-top:12px;display:grid;gap:6px}.cmail>.gwa{justify-self:center}.cmail>input{color-scheme:light;margin-bottom:6px}
+.legal{max-width:720px;margin:auto;padding:40px var(--lado) 80px;font-size:18px}.legal h1{font-size:clamp(36px,6vw,60px);margin:20px 0 28px;max-width:none}.legal h2{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:32px 0 8px}
+@media (max-width:620px){.gform{grid-template-columns:1fr}.gops{gap:8px}.gops button{padding:12px 13px;font-size:16px}.guia{padding:20px 18px}}
 @media (max-width:900px){.demo{grid-template-columns:minmax(0,1fr)}
 .menu nav a:not(.boton){display:none}.menu nav{margin-left:auto}
 .movil{display:block;position:relative}.movil summary{list-style:none;width:46px;height:46px;border-radius:50%;background:#43202c;display:grid;place-items:center;cursor:pointer}.movil summary::-webkit-details-marker{display:none}
