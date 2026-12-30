@@ -39,12 +39,12 @@ const SINMAIL=['otro'];
 const cot=$('cotizador'),z=el('div',{class:'cmail'}),C={nombre:'',correo:''};
 const forma=()=>{const ok=el('input',{type:'checkbox',id:'cacepta'}),msg=el('p',{role:'alert'}),n=el('input',{id:'cnombre',autocomplete:'name',maxlength:50,value:C.nombre}),m=el('input',{id:'ccorreo',type:'email',autocomplete:'email',maxlength:120,value:C.correo});
   const manda=async e=>{const b=e.currentTarget,f=new FormData(cot);if(!n.value.trim()||!m.checkValidity()||!m.value)return msg.textContent='Escribe tu nombre y un correo válido.';if(!ok.checked)return msg.textContent='Marca la autorización para enviártela.';
-    b.disabled=true;b.textContent='Enviando…';const r=await pide({accion:'cotizar',tipo:f.get('tipo'),tam:f.get('tam'),extras:f.getAll('extra'),nombre:n.value,correo:m.value,acepta:true});
+    b.disabled=true;b.textContent='Enviando…';const r=await pide({accion:'cotizar',tipo:f.get('tipo'),tam:f.get('tam'),extras:f.getAll('extra'),plazo:f.get('plazo'),nombre:n.value,correo:m.value,acepta:true});
     if(r.ok)z.replaceChildren(el('p',{role:'status'},prueba?'Aquí se enviaría la cotización a '+m.value+'.':'Te la envié a '+m.value+'.'),bt('Enviar otra',abre,{class:'gwa'}));else{b.disabled=false;b.textContent='Enviármela';msg.textContent=r.error}};
   const tecla=e=>{if(e.key==='Enter'){e.preventDefault();b.click()}},b=bt('Enviármela',manda,{class:'boton'});n.addEventListener('keydown',tecla);m.addEventListener('keydown',tecla);
   z.replaceChildren(el('label',{for:'cnombre'},'Tu nombre'),n,el('label',{for:'ccorreo'},'Tu correo'),m,el('div',{class:'gok'},ok,el('label',{for:'cacepta'},'Acepto que use estos datos para contactarme. ',el('a',{href:'privacidad.html',target:'_blank',rel:'noopener'},'Privacidad'))),b,msg);n.focus()};
 const abre=()=>z.replaceChildren(bt('Recibirla por correo',forma,{class:'gwa'}));
-cot.querySelector('.total .nota').before(z);abre();cot.addEventListener('change',e=>{if(e.target.name)z.hidden=SINMAIL.includes(new FormData(cot).get('tipo'))});
+cot.querySelector('.total .nota').before(z);abre();cot.addEventListener('change',e=>{if(!e.target.name)return;z.hidden=SINMAIL.includes(new FormData(cot).get('tipo'));if(z.querySelector('[role=status]'))abre()});
 document.addEventListener('click',()=>{z.hidden=SINMAIL.includes(new FormData(cot).get('tipo'))});
 }
 }

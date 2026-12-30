@@ -21,6 +21,7 @@ const PRECIOS = {
   sistema: { m: 'un sistema de gestión', base: 1500000, sem: [6, 10], t: [['un área', 0, 0], ['dos o tres áreas', 900000, 3], ['toda la empresa', 2000000, 6]] }
 };
 const EXTRAS = { textos: ['ayuda con textos y fotos', 80000, 0], datos: ['pasar datos desde Excel', 150000, 1], conexion: ['conectar un sistema que ya usas', 300000, 1] };
+const PLAZOS = ['lo antes posible', 'en los próximos tres meses', 'sin apuro, estoy viendo opciones'];
 const NECESIDADES = ['una página web', 'reservas en línea', 'un catálogo con pedidos', 'un sistema de gestión', 'automatizar tareas', 'modernizar un sistema antiguo', 'orientación, aún no lo tengo claro'];
 // Qué conviene tener a mano en la reunión, según lo que pidió.
 const PREPARA = {
@@ -40,11 +41,11 @@ const PROP = ['Estado', 'Cliente', 'Correo', 'Título', 'Qué resuelve', 'Incluy
 const ESTADOS_PROP = ['Borrador', 'Ver antes', 'Enviar', 'Enviada', 'Aceptada', 'Anulada'];
 // Punto de partida de cada borrador: lo mismo que promete el cotizador.
 const BORRADOR = {
-  pagina: ['Tu página web', ['Diseño a la medida para celular y computador', 'Botón de WhatsApp y datos de contacto', 'Una ronda de correcciones', 'Publicación en tu dominio']],
-  catalogo: ['Tu catálogo con pedidos', ['Productos por categoría, con fotos y precios', 'Carro que arma el pedido en tu WhatsApp', 'Despacho o retiro', 'Publicación en tu dominio']],
-  reservas: ['Tus reservas en línea', ['Página donde tus clientes eligen día y hora', 'Agenda por persona, con bloqueos', 'Ficha e historial de cada cliente', 'Capacitación para tu equipo']],
-  parcelas: ['Tu página para vender parcelas', ['Maqueta 3D para armar la parcela', 'Ficha de cada proyecto, con fotos y precios', 'Visitas y diseños que llegan a tu WhatsApp', 'Publicación en tu dominio']],
-  sistema: ['Tu sistema de gestión', ['Clientes, ventas, inventario o cobros, según tu caso', 'Usuarios con permisos', 'Informes', 'Entregas por etapas y capacitación']]
+  pagina: ['Tu página web', ['Diseño a la medida para celular y computador', 'Botón de WhatsApp y datos de contacto', 'Una ronda de correcciones', 'La dejo publicada en internet']],
+  catalogo: ['Tu catálogo con pedidos', ['Productos por categoría, con fotos y precios', 'Carro que arma el pedido en tu WhatsApp', 'Despacho o retiro', 'Dos rondas de correcciones', 'Lo dejo publicado en internet']],
+  reservas: ['Tus reservas en línea', ['Página donde tus clientes eligen día y hora', 'Agenda por persona, con bloqueos', 'Ficha e historial de cada cliente', 'Dos rondas de correcciones', 'Capacitación y puesta en marcha']],
+  parcelas: ['Tu página para vender parcelas', ['Maqueta 3D para armar la parcela', 'Ficha de cada proyecto, con fotos y precios', 'Visitas y diseños que llegan a tu WhatsApp', 'Dos rondas de correcciones', 'La dejo publicada en internet']],
+  sistema: ['Tu sistema de gestión', ['Clientes, ventas, inventario o cobros, según tu caso', 'Usuarios con permisos', 'Informes', 'Dos rondas de correcciones por etapa', 'Entregas por etapas y capacitación']]
 };
 const VERSION = '2';   // súbela si cambia la instalación: se vuelve a instalar sola
 const ZONA = 'America/Santiago';
@@ -101,14 +102,14 @@ function reservar_(p, d) {
 }
 
 function cotizar_(p, d) {
-  const c = calcular_(d); frenar_(p.correo);
-  guardar_({ Estado: 'Cotizó', p: p, Necesita: c.que, 'Cotización': c.rango + ', ' + c.semanas });
+  const c = calcular_(d), plazo = PLAZOS.indexOf(d.plazo) < 0 ? '' : 'Para cuándo: ' + d.plazo; frenar_(p.correo);
+  guardar_({ Estado: 'Cotizó', p: p, Necesita: c.que, 'Cotización': c.rango + ', ' + c.semanas, Notas: plazo });
   correo_(p.correo, 'Tu cotización referencial', 'Hola ' + p.nombre + ':', [
     'Esta es la referencia que calculaste en mi página.', 'Lo que necesitas: ' + c.que + '.', 'Valor referencial: ' + c.rango + '.', 'Plazo: ' + c.semanas + '.',
-    'El valor definitivo, con impuestos, va por escrito antes de empezar. Dominio, alojamiento y servicios de terceros se pagan aparte.',
+    'Es un pago único, con impuestos incluidos: 50% al empezar y 50% al entregar. Los sistemas se pagan por etapas.', 'El precio final va por escrito antes de empezar. Dominio, alojamiento y servicios de terceros se pagan aparte, a tu nombre.', 'Durante 30 días después de la entrega corrijo sin costo cualquier falla de lo acordado.',
     'Si quieres afinarla, agenda 30 minutos conmigo. No te compromete a nada.'
   ], ['Agendar una conversación', CONF.sitio + '#contacto']);
-  correo_(yo_(), 'Cotización nueva: ' + p.nombre, p.nombre + ' pidió su cotización', ficha_(p).concat(['Necesita: ' + c.que, c.rango, c.semanas]));
+  correo_(yo_(), 'Cotización nueva: ' + p.nombre, p.nombre + ' pidió su cotización', ficha_(p).concat(['Necesita: ' + c.que, c.rango, c.semanas], plazo ? [plazo] : []));
   return { ok: true };
 }
 
@@ -179,7 +180,7 @@ function borrador_(h, fila) {
   const hay = P.getDataRange().getValues().slice(1).some(x => x[0] === 'Borrador' && limpio_(x[2]) === correo);
   if (hay) return;
   const k = Object.keys(PRECIOS).filter(x => c('Necesita').indexOf(PRECIOS[x].m) === 0)[0], b = BORRADOR[k] || ['', []], sem = c('Cotización').match(/unas (\d+ a \d+ semanas)/);
-  const f = { Estado: 'Borrador', Cliente: c('Nombre'), Correo: correo, 'Título': b[0], Incluye: b[1].join('\n'), Plazo: sem ? sem[1] : '', 'Válida hasta': new Date(Date.now() + 15 * 86400000), Aviso: 'Completa la fila y elige «Ver antes» en Estado.' };
+  const f = { Estado: 'Borrador', Cliente: c('Nombre'), Correo: correo, 'Título': b[0], Incluye: b[1].concat('30 días de corrección de fallas, sin costo').join('\n'), 'No incluye': 'Dominio y alojamiento\nServicios de terceros\nCambios fuera de lo acordado', 'Forma de pago': k === 'sistema' ? 'Por etapas, según lo acordado' : '50% al empezar\n50% al entregar', Plazo: sem ? sem[1] : '', 'Válida hasta': new Date(Date.now() + 15 * 86400000), Aviso: 'Completa la fila y elige «Ver antes» en Estado.' };
   P.appendRow(PROP.map(n => f[n] === undefined ? '' : celda_(f[n])));
 }
 
