@@ -16,7 +16,8 @@ a{color:inherit;text-underline-offset:5px}
 .portada{position:relative;overflow:hidden;padding-bottom:clamp(44px,5vw,76px);background:radial-gradient(75% 46% at 50% 56%,#ff5a2f 0,#e02a2b 22%,#8a1230 48%,#3a0a1b 74%,#16060c 100%)}
 .menu{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--lado);position:fixed;inset:0 0 auto;z-index:25;transition:background .25s}.menu.lleno{background:var(--noche)}.marca{white-space:nowrap}
 .portada{padding-top:68px}.movil{display:none}
-.marca{font-weight:700;font-size:18px;letter-spacing:-.02em;text-decoration:none}
+.marca{display:inline-flex;align-items:center;gap:10px}.marca img{width:38px;height:38px}.marca b{font-weight:inherit;color:#7fb0ff}
+.marca{font-weight:700;font-size:21px;letter-spacing:-.02em;text-decoration:none}
 nav{display:flex;align-items:center;gap:28px;font-size:16px;font-weight:400}
 nav a:not(.boton){text-decoration:none}nav a:not(.boton):hover{text-decoration:underline}
 .titular{text-align:center;padding:clamp(22px,3.4vw,52px) var(--lado) 0}
@@ -193,7 +194,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:14px;font-si
 .movil>div{position:absolute;right:0;top:56px;width:min(78vw,300px);background:#fff5f1;color:#16060c;border-radius:22px;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.5)}.movil a{display:block;padding:13px 16px;border-radius:12px;text-decoration:none;font-weight:600;font-size:18px}.movil a:hover{background:#ffd3c7}
 .vivo{position:sticky;bottom:12px;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 14px;background:#3a0a1b;color:#fff5f1;border-radius:18px;padding:13px 20px;text-decoration:none;box-shadow:0 10px 30px rgba(58,10,27,.4)}.vivo span{font-size:15px}.vivo b{font-weight:600;font-size:19px;letter-spacing:-.02em}}
 @media (max-width:620px){.dvista{height:470px;margin-top:10px}.dagenda{inset:0 0 40px 14%}.dcols{grid-template-columns:minmax(0,1fr)}.dcols>div:not(:nth-child(2)){display:none}.dcab,.dcols{padding-left:calc(208px - 16.3%);padding-right:12px}.dcab span{display:none}.demo .fono{width:196px;height:410px}.dph{padding:12px;gap:6px}.dph i{padding:9px 0;font-size:15px}.dpc{padding:20px 16px 14px}.dok{margin:auto 12px 12px;padding:11px 13px;font-size:15px}
-.mini{display:none}.marca{font-size:17px}.menu{gap:10px}.menu .chico{padding:8px 16px}
+.mini{display:none}.marca{font-size:19px}.menu{gap:10px}.menu .chico{padding:8px 16px}
 .servicios,.cotiza,.demo,.experiencia,.proceso,.dudas,.gusto{padding-block:58px}#fdemo .boton{justify-self:stretch}}
 @media (max-width:900px){#cotizador,.dudas{grid-template-columns:minmax(0,1fr)}.total{position:static}}
 @media (max-width:620px){.ops>*,.ops:not(.tres)>:nth-child(n){grid-column:span 3}.ops.tres>*{grid-column:span 2;min-height:62px;padding:9px 10px;text-align:center}.ops.tres .op b{font-size:15px}.ops:not(.tres)>:last-child{grid-column:1/-1}.op{padding:12px 14px}.op b{font-size:16px}.op span{font-size:14px}.resp p{padding-right:0}}

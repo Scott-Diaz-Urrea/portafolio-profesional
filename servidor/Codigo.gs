@@ -1,6 +1,7 @@
 // Agenda, correos y registro de clientes del portafolio. Corre en la cuenta de Google del dueño (Apps Script).
 // Instalación: ver servidor/README.md. Se instala sola en la primera visita.
 const CONF = {
+  marca: 'BrainCore',  // aparece en los correos
   nombre: 'Brian Scott Diaz',
   telefono: '+56 9 3614 7926',
   sitio: 'https://scott-diaz-urrea.github.io/portafolio-profesional/',
@@ -328,10 +329,10 @@ function correo_(para, asunto, saludo, lineas, boton, responder) {
   const parte = l => typeof l === 'string' ? '<p style="margin:0 0 12px">' + e(l) + '</p>'
     : Array.isArray(l) ? '<p style="margin:0;padding:9px 0;border-bottom:1px solid #f6d5cb"><span style="color:#7a3340;font-size:14px">' + e(l[0]) + '</span><br><b>' + e(l[1]) + '</b></p>'
     : '<p style="margin:24px 0 6px;font-weight:bold;font-size:17px">' + e(l.titulo) + '</p>' + (l.lista ? '<ul style="margin:0;padding-left:20px">' + l.lista.map(x => '<li style="margin:0 0 6px">' + e(x) + '</li>').join('') + '</ul>' : '<p style="margin:0 0 12px">' + e(l.texto) + '</p>');
-  const html = '<div style="background:#fff5f1;padding:28px 16px;font-family:Arial,sans-serif;color:#2a0613"><div style="max-width:540px;margin:auto;background:#fff;border-radius:18px;overflow:hidden"><div style="background:#c81e2c;color:#fff;padding:20px 28px;font-size:18px;font-weight:bold">' + e(CONF.nombre) + '</div><div style="padding:26px 28px;font-size:16px;line-height:1.6"><p style="font-size:20px;font-weight:bold;margin:0 0 12px">' + e(saludo) + '</p>' +
+  const html = '<div style="background:#fff5f1;padding:28px 16px;font-family:Arial,sans-serif;color:#2a0613"><div style="max-width:540px;margin:auto;background:#fff;border-radius:18px;overflow:hidden"><div style="background:#c81e2c;color:#fff;padding:20px 28px;font-size:18px;font-weight:bold">' + e(CONF.marca) + '</div><div style="padding:26px 28px;font-size:16px;line-height:1.6"><p style="font-size:20px;font-weight:bold;margin:0 0 12px">' + e(saludo) + '</p>' +
     lineas.map(parte).join('') + (boton ? '<p style="margin:22px 0 6px"><a href="' + e(boton[1]) + '" style="background:#3a0a1b;color:#fff;text-decoration:none;font-weight:bold;padding:14px 24px;border-radius:99px;display:inline-block">' + e(boton[0]) + '</a></p>' : '') + '</div></div></div>';
   const plano = l => typeof l === 'string' ? l : Array.isArray(l) ? l[0] + ': ' + l[1] : l.titulo + '\n' + (l.lista ? l.lista.map(x => '- ' + x).join('\n') : l.texto);
-  MailApp.sendEmail({ to: para, subject: asunto, name: CONF.nombre, replyTo: responder || yo_(), htmlBody: html, body: [saludo].concat(lineas.map(plano), boton ? [boton[0] + ': ' + boton[1]] : []).join('\n\n') });
+  MailApp.sendEmail({ to: para, subject: asunto, name: CONF.nombre + ' · ' + CONF.marca, replyTo: responder || yo_(), htmlBody: html, body: [saludo].concat(lineas.map(plano), boton ? [boton[0] + ': ' + boton[1]] : []).join('\n\n') });
 }
 const tema_ = n => n.split(',')[0];
 function detalle_(ini, necesidad, negocio) {
