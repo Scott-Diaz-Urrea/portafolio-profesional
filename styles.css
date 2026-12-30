@@ -220,3 +220,26 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:14px;font-si
 @media (max-width:900px){.ttexto,.tlista{grid-template-columns:minmax(0,1fr)}.tvista{padding-right:0}.tvista .fono{width:30%;right:-6px;bottom:-48px}}
 @media (max-width:620px){.terreno{padding-block:58px}.tvista .marco{overflow:hidden}.tvista .marco img{width:170%;max-width:none;margin-left:-70%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.quien{background:var(--claro);color:#0a1b32;padding:clamp(64px,7vw,116px) max(var(--lado),calc((100vw - 1360px)/2))}
+.quien :focus-visible{outline-color:#0057e6}
+.qtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:clamp(26px,3vw,44px) 0}
+.qtabs button{text-align:left;border:0;border-radius:20px;padding:20px 24px;background:#dbe8ff;color:#0a1b32;font:400 16px/1.35 "Hanken Grotesk","Segoe UI",sans-serif;cursor:pointer;transition:background .2s}
+.qtabs button:hover{background:#c5daff}.qtabs button[aria-pressed=true]{background:#0057e6;color:#fff}
+.qtabs b{display:block;font-size:clamp(20px,1.9vw,27px);font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-bottom:4px}
+.qpanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 6vw}.qpanel+.qpanel{margin-top:60px}
+.qcab h3{font-size:clamp(28px,3vw,44px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}.qcab p{margin-top:18px;font-size:19px}
+.quien .acc{justify-content:flex-start;margin-top:26px}.quien .boton{background:#0057e6;color:#fff}.quien .boton:hover{background:#0046ba}
+.quien dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:30px 34px}.quien dt{font-size:21px;font-weight:700;letter-spacing:-.014em;line-height:1.25}
+.quien dd{margin:6px 0 0;font-size:17px;line-height:1.5}.quien .qp{font-weight:700;color:#0046ba}
+.qterm{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 30px;border-top:1px solid #b9cdea;padding-top:24px}
+.qterm li{padding-left:32px;font-size:16px;font-weight:600;line-height:1.4;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230057e6' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13l5 5L20 6'/%3E%3C/svg%3E") 0 1px/20px no-repeat}
+@media (max-width:900px){.qpanel{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){.qtabs{gap:8px}.qtabs button{padding:13px 12px;border-radius:15px}.qtabs span{display:none}.qtabs b{font-size:17px;margin:0;text-align:center}.quien dl,.qterm{grid-template-columns:minmax(0,1fr)}.quien dl{gap:22px}}
+.tray .otro{margin-top:24px}
+.ejemplos{padding:clamp(72px,8vw,130px) max(var(--lado),calc((100vw - 1360px)/2));background:var(--noche)}
+.eintro{font-size:19px;margin-top:20px;max-width:36em}
+.ejs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,72px) clamp(24px,3.4vw,52px);margin-top:clamp(34px,4.5vw,64px)}
+.evista{display:block;border-radius:18px;overflow:hidden}.evista img{width:100%;transition:transform .4s}.evista:hover img{transform:scale(1.03)}
+.epara{margin-top:20px;font-size:16px;font-weight:600;color:#2bd99a}.ejs h3{font-size:clamp(25px,2.3vw,34px);letter-spacing:-.024em;margin:2px 0 6px}
+.ejs .acc{justify-content:flex-start;margin-top:8px}
+@media (max-width:620px){.ejemplos{padding-block:58px}.ejs{grid-template-columns:minmax(0,1fr)}}
