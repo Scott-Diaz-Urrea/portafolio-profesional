@@ -35,6 +35,8 @@ const dibuja=()=>{const foco=document.activeElement?.dataset?.k,p=S.paso,cab=p<4
 wa.append(bt('Volver a la agenda',()=>{wa.hidden=true;caja.hidden=false},{class:'gwa'}));dibuja();
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#contacto"]');if(!a)return;wa.hidden=true;caja.hidden=false;if(S.paso===4){S.paso=1;S.hora=''}if(a.dataset.necesidad){S.eligio=true;ir(2)}else dibuja()});
 // Cotización por correo
+// 'parcelas' sale de aquí cuando Codigo.gs con ese precio esté publicado en Apps Script.
+const SINMAIL=['otro','parcelas'];
 const cot=$('cotizador'),z=el('div',{class:'cmail'}),C={nombre:'',correo:''};
 const forma=()=>{const ok=el('input',{type:'checkbox',id:'cacepta'}),msg=el('p',{role:'alert'}),n=el('input',{id:'cnombre',autocomplete:'name',maxlength:50,value:C.nombre}),m=el('input',{id:'ccorreo',type:'email',autocomplete:'email',maxlength:120,value:C.correo});
   const manda=async e=>{const b=e.currentTarget,f=new FormData(cot);if(!n.value.trim()||!m.checkValidity()||!m.value)return msg.textContent='Escribe tu nombre y un correo válido.';if(!ok.checked)return msg.textContent='Marca la autorización para enviártela.';
@@ -43,7 +45,7 @@ const forma=()=>{const ok=el('input',{type:'checkbox',id:'cacepta'}),msg=el('p',
   const tecla=e=>{if(e.key==='Enter'){e.preventDefault();b.click()}},b=bt('Enviármela',manda,{class:'boton'});n.addEventListener('keydown',tecla);m.addEventListener('keydown',tecla);
   z.replaceChildren(el('label',{for:'cnombre'},'Tu nombre'),n,el('label',{for:'ccorreo'},'Tu correo'),m,el('div',{class:'gok'},ok,el('label',{for:'cacepta'},'Acepto que use estos datos para contactarme. ',el('a',{href:'privacidad.html',target:'_blank',rel:'noopener'},'Privacidad'))),b,msg);n.focus()};
 const abre=()=>z.replaceChildren(bt('Recibirla por correo',forma,{class:'gwa'}));
-cot.querySelector('.total .nota').before(z);abre();cot.addEventListener('change',e=>{if(e.target.name)z.hidden=new FormData(cot).get('tipo')==='otro'});
-document.addEventListener('click',()=>{z.hidden=new FormData(cot).get('tipo')==='otro'});
+cot.querySelector('.total .nota').before(z);abre();cot.addEventListener('change',e=>{if(e.target.name)z.hidden=SINMAIL.includes(new FormData(cot).get('tipo'))});
+document.addEventListener('click',()=>{z.hidden=SINMAIL.includes(new FormData(cot).get('tipo'))});
 }
 }

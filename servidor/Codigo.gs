@@ -17,6 +17,7 @@ const PRECIOS = {
   pagina: { m: 'una página web', base: 250000, sem: [1, 2], t: [['una sola página', 0, 0], ['de 2 a 5 páginas', 150000, 1], ['de 6 a 10 páginas', 300000, 2]] },
   catalogo: { m: 'un catálogo con pedidos', base: 450000, sem: [2, 4], t: [['hasta 50 productos', 0, 0], ['de 51 a 200 productos', 150000, 1], ['más de 200 productos', 300000, 2]] },
   reservas: { m: 'reservas en línea', base: 600000, sem: [3, 5], t: [['una o dos personas atienden', 0, 0], ['de 3 a 6 personas atienden', 200000, 1], ['más de 6 personas atienden', 400000, 2]] },
+  parcelas: { m: 'una página para vender parcelas', base: 900000, sem: [3, 5], t: [['un proyecto', 0, 0], ['dos o tres proyectos', 150000, 1], ['cuatro o más proyectos', 300000, 2]] },
   sistema: { m: 'un sistema de gestión', base: 1500000, sem: [6, 10], t: [['un área', 0, 0], ['dos o tres áreas', 900000, 3], ['toda la empresa', 2000000, 6]] }
 };
 const EXTRAS = { textos: ['ayuda con textos y fotos', 80000, 0], datos: ['pasar datos desde Excel', 150000, 1], conexion: ['conectar un sistema que ya usas', 300000, 1] };
@@ -42,6 +43,7 @@ const BORRADOR = {
   pagina: ['Tu página web', ['Diseño a la medida para celular y computador', 'Botón de WhatsApp y datos de contacto', 'Una ronda de correcciones', 'Publicación en tu dominio']],
   catalogo: ['Tu catálogo con pedidos', ['Productos por categoría, con fotos y precios', 'Carro que arma el pedido en tu WhatsApp', 'Despacho o retiro', 'Publicación en tu dominio']],
   reservas: ['Tus reservas en línea', ['Página donde tus clientes eligen día y hora', 'Agenda por persona, con bloqueos', 'Ficha e historial de cada cliente', 'Capacitación para tu equipo']],
+  parcelas: ['Tu página para vender parcelas', ['Maqueta 3D para armar la parcela', 'Ficha de cada proyecto, con fotos y precios', 'Visitas y diseños que llegan a tu WhatsApp', 'Publicación en tu dominio']],
   sistema: ['Tu sistema de gestión', ['Clientes, ventas, inventario o cobros, según tu caso', 'Usuarios con permisos', 'Informes', 'Entregas por etapas y capacitación']]
 };
 const VERSION = '2';   // súbela si cambia la instalación: se vuelve a instalar sola
