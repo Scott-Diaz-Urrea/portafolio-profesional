@@ -35,8 +35,7 @@ const dibuja=()=>{const foco=document.activeElement?.dataset?.k,p=S.paso,cab=p<4
 wa.append(bt('Volver a la agenda',()=>{wa.hidden=true;caja.hidden=false},{class:'gwa'}));dibuja();
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#contacto"]');if(!a)return;wa.hidden=true;caja.hidden=false;if(S.paso===4){S.paso=1;S.hora=''}if(a.dataset.necesidad){S.eligio=true;ir(2)}else dibuja()});
 // Cotización por correo
-// 'parcelas' sale de aquí cuando Codigo.gs con ese precio esté publicado en Apps Script.
-const SINMAIL=['otro','parcelas'];
+const SINMAIL=['otro'];
 const cot=$('cotizador'),z=el('div',{class:'cmail'}),C={nombre:'',correo:''};
 const forma=()=>{const ok=el('input',{type:'checkbox',id:'cacepta'}),msg=el('p',{role:'alert'}),n=el('input',{id:'cnombre',autocomplete:'name',maxlength:50,value:C.nombre}),m=el('input',{id:'ccorreo',type:'email',autocomplete:'email',maxlength:120,value:C.correo});
   const manda=async e=>{const b=e.currentTarget,f=new FormData(cot);if(!n.value.trim()||!m.checkValidity()||!m.value)return msg.textContent='Escribe tu nombre y un correo válido.';if(!ok.checked)return msg.textContent='Marca la autorización para enviártela.';
