@@ -242,6 +242,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:14px;font-si
 .evista{display:block;border-radius:18px;overflow:hidden}.evista img{width:100%;transition:transform .4s}.evista:hover img{transform:scale(1.03)}
 .epara{margin-top:20px;font-size:16px;font-weight:600;color:#2bd99a}.ejs h3{font-size:clamp(25px,2.3vw,34px);letter-spacing:-.024em;margin:2px 0 6px}
 .ejs .acc{justify-content:flex-start;margin-top:8px}
+@media (min-width:1000px){.ejs{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,2.6vw,40px)}.ejs h3{font-size:clamp(23px,1.9vw,28px)}}
 @media (max-width:620px){.ejemplos{padding-block:58px}.ejs{grid-template-columns:minmax(0,1fr)}}
 .desde span,.tdesde span{display:block;font-size:15px;font-weight:500;letter-spacing:0;margin-top:2px}.lista .desde span{color:#b9cdea}.tdesde span{color:#0a1b32}
 .op strong{font-size:16px;font-weight:700;margin-top:6px}
